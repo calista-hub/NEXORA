@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA — Digital Assets</title>
+
+<script src="config.js"></script>
+
+<style>
+:root {
+  --bg:#080d13;
+  --panel:#101923;
+  --line:#263541;
+  --text:#f3f7f8;
+  --muted:#91a0ad;
+  --mint:#b8f36b;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+a {text-decoration:none;color:inherit}
+
+header {
+  padding:22px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+}
+
+.logo {
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.logo span {color:var(--mint)}
+
+nav {
+  display:flex;
+  gap:25px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+button {
+  padding:13px 20px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:white;
+  font-weight:bold;
+}
+
+.primary {
+  background:var(--mint);
+  color:#10170d;
+  border:0;
+}
+
+.hero {
+  padding:95px 8% 75px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:40px;
+  align-items:center;
+}
+
+.eyebrow {
+  color:var(--mint);
+  letter-spacing:3px;
+  font-size:11px;
+}
+
+h1 {
+  font-size:clamp(43px,7vw,76px);
+  line-height:1.05;
+  letter-spacing:-3px;
+  margin:25px 0;
+}
+
+h1 span {color:var(--mint)}
+
+.hero p {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:470px;
+}
+
+.buttons {
+  display:flex;
+  gap:12px;
+  margin-top:30px;
+}
+
+.market {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:25px;
+}
+
+.market h2 {font-size:19px}
+
+.market small {color:var(--muted)}
+
+.coin {
+  display:flex;
+  justify-content:space-between;
+  padding:20px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.coin:last-child {border:0}
+
+.coin strong {display:block}
+
+.price {text-align:right}
+
+.up {color:var(--mint)}
+
+.section {
+  padding:65px 8%;
+}
+
+.section h2 {
+  font-size:32px;
+}
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:30px;
+}
+
+.card {
+  padding:28px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  border-color:var(--mint);
+}
+
+.card small {color:var(--mint)}
+
+.card p {
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.cta {
+  margin:60px 8%;
+  padding:45px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  text-align:center;
+}
+
+footer {
+  padding:35px 8%;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+footer .logo {color:white}
+
+@media(max-width:750px) {
+  nav {display:none}
+  .hero {grid-template-columns:1fr;padding-top:65px}
+  .features {grid-template-columns:1fr}
+  h1 {font-size:48px}
+  .cta {padding:30px 18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#">NEX<span>ORA</span></a>
+
+  <nav>
+    <a href="#market">Markets</a>
+    <a href="#features">Features</a>
+    <a href="#security">Security</a>
+  </nav>
+
+  <button class="primary" onclick="join()">Get started ↗</button>
+</header>
+
+<main>
+
+<section class="hero">
+
+<div>
+  <div class="eyebrow">THE FUTURE OF DIGITAL ASSETS</div>
+
+  <h1>
+    Your assets.<br>
+    Your future.<br>
+    <span>Your move.</span>
+  </h1>
+
+  <p>
+    Discover a clearer way to explore digital assets.
+    Nexora brings market information and a thoughtful
+    digital experience together in one place.
+  </p>
+
+  <div class="buttons">
+    <button class="primary" onclick="join()">Explore Nexora ↗</button>
+    <button onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">
+      View markets
+    </button>
+  </div>
+</div>
+
+<div class="market" id="market">
+  <small>MARKET OVERVIEW</small>
+  <h2>Digital assets</h2>
+
+  <div class="coin">
+    <div><strong>₿ Bitcoin</strong><small>BTC</small></div>
+    <div class="price"><strong>$67,420</strong><small class="up">Illustrative</small></div>
+  </div>
+
+  <div class="coin">
+    <div><strong>Ξ Ethereum</strong><small>ETH</small></div>
+    <div class="price"><strong>$3,521</strong><small class="up">Illustrative</small></div>
+  </div>
+
+  <div class="coin">
+    <div><strong>◎ Solana</strong><small>SOL</small></div>
+    <div class="price"><strong>$148.20</strong><small class="up">Illustrative</small></div>
+  </div>
+
+  <div class="coin">
+    <div><strong>₮ Tether</strong><small>USDT</small></div>
+    <div class="price"><strong>$1.00</strong><small>Illustrative</small></div>
+  </div>
+
+  <small>Sample prices only. Not live market data.</small>
+</div>
+
+</section>
+
+<section class="section" id="features">
+
+<div class="eyebrow">DESIGNED AROUND YOU</div>
+<h2>Crypto, without the clutter.</h2>
+
+<div class="features">
+
+<div class="card">
+<small>01 / SIMPLICITY</small>
+<h3>A clearer experience</h3>
+<p>Explore digital assets through a clean and intuitive interface.</p>
+</div>
+
+<div class="card">
+<small>02 / CONTROL</small>
+<h3>Your activity, together</h3>
+<p>A proposed account experience for balances, activity and preferences.</p>
+</div>
+
+<div class="card" id="security">
+<small>03 / SECURITY</small>
+<h3>Security comes first</h3>
+<p>Designed with security and responsible platform development in mind.</p>
+</div>
+
+</div>
+</section>
+
+<section class="cta">
+  <div class="eyebrow">YOUR NEXT MOVE</div>
+  <h2>Welcome to Nexora.</h2>
+  <p>We're building a better digital asset experience.</p>
+  <button class="primary" onclick="join()">Join the waitlist ↗</button>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">NEX<span>ORA</span></div>
+  <p>Digital assets. Clearer decisions.</p>
+  <p>© 2026 Nexora concept.</p>
+  <p>
+    DEMO CONCEPT ONLY. Prices are illustrative.
+    No deposits, withdrawals, custody or trades are processed.
+    A real exchange requires appropriate regulatory authorisation,
+    security audits and operational safeguards.
+  </p>
+</footer>
+
+<script>
+function join() {
+  alert("Welcome to Nexora. Account services are coming soon.");
+}
+</script>
+
+</body>
+</html>
